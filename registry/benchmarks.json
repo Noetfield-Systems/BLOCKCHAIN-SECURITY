@@ -1,0 +1,40 @@
+{
+  "schema": "specialist.benchmark.v2",
+  "as_of": "2026-12-05",
+  "references": [
+    {
+      "name": "OpenZeppelin",
+      "url": "https://www.openzeppelin.com/faqs/securing-onchain-systems",
+      "capability": "Continuous security and pre-audit",
+      "measured_parity": null
+    },
+    {
+      "name": "Certora invariants",
+      "url": "https://docs.certora.com/en/latest/docs/cvl/invariants.html",
+      "capability": "Formal rules and soundness limitations",
+      "measured_parity": null
+    },
+    {
+      "name": "Foundry",
+      "url": "https://github.com/foundry-rs/foundry",
+      "capability": "Stateful testing",
+      "measured_parity": null
+    },
+    {
+      "name": "Echidna",
+      "url": "https://github.com/crytic/echidna",
+      "capability": "Property fuzzing",
+      "measured_parity": null
+    },
+    {
+      "name": "Liquid Collective audits",
+      "url": "https://liquidcollective.io/security-audits/",
+      "capability": "Observed independent audit procurement; historical not buyer lead",
+      "measured_parity": null
+    }
+  ],
+  "acceptance_metrics": "Invariant coverage, failing cases reproduced, missing cases, regression count, scope and exact code revision; no guarantee of exploit absence.",
+  "icp": "EVM protocol CTO with impending release, audit firm with remediation backlog, wallet or custody engineering lead with explicit test scope. Do not pitch unscoped vulnerability scanning.",
+  "offer_hypothesis": "Pre-audit invariant coverage and remediation verification; US$1,490 review / US$3,500 sprint price hypotheses. Quote by contract complexity and acceptance.",
+  "upstream_acceptance": "not_run"
+}
