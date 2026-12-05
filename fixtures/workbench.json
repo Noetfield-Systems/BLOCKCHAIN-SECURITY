@@ -1,0 +1,33 @@
+{
+  "required": [
+    "supply",
+    "claim",
+    "vesting"
+  ],
+  "baseline_revision": "old",
+  "candidate_revision": "new",
+  "baseline": [
+    {
+      "id": "supply",
+      "status": "pass",
+      "evidence": "b1"
+    },
+    {
+      "id": "claim",
+      "status": "fail",
+      "evidence": "b2"
+    }
+  ],
+  "candidate": [
+    {
+      "id": "supply",
+      "status": "fail",
+      "evidence": "c1"
+    },
+    {
+      "id": "claim",
+      "status": "pass",
+      "evidence": "c2"
+    }
+  ]
+}
