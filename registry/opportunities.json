@@ -1,0 +1,52 @@
+{
+  "schema": "specialist.opportunity-registry.v1",
+  "stream": "BLOCKCHAIN-SECURITY",
+  "as_of": "2026-12-05",
+  "records": [
+    {
+      "id": "intmax",
+      "name": "INTMAX V3 audit competition",
+      "source_url": "https://immunefi.com/audit-competition/audit-comp-intmax-v3/information/",
+      "type": "competition",
+      "status": "announced_2026-12-07_to_20_conditional_21k_pool",
+      "next_action": "Read scope and rules; authorized local tests only",
+      "verified_award": null,
+      "received_amount": null,
+      "submission_status": "not_submitted"
+    },
+    {
+      "id": "immunefi",
+      "name": "Immunefi programs",
+      "source_url": "https://immunefi.com/bug-bounty/",
+      "type": "bounty",
+      "status": "listing_board_verified",
+      "next_action": "Select scoped program and payout terms",
+      "verified_award": null,
+      "received_amount": null,
+      "submission_status": "not_submitted"
+    },
+    {
+      "id": "eth-bounty",
+      "name": "Ethereum protocol bug bounty",
+      "source_url": "https://ethereum.org/bug-bounty/",
+      "type": "bounty",
+      "status": "program_verified_scope_recheck",
+      "next_action": "Read scope and rules; responsible reporting",
+      "verified_award": null,
+      "received_amount": null,
+      "submission_status": "not_submitted"
+    },
+    {
+      "id": "chainalysis-job",
+      "name": "Chainalysis blockchain protocols engineer",
+      "source_url": "https://jobs.ashbyhq.com/chainalysis-careers/9a38ba4c-7ebb-4906-bade-92da8e7ae993/",
+      "type": "job",
+      "status": "listing_found_recheck",
+      "next_action": "Verify location, availability and seniority",
+      "verified_award": null,
+      "received_amount": null,
+      "submission_status": "not_submitted"
+    }
+  ],
+  "notes": "Dated research records, not independently refreshed job/award availability; no inferred customer, revenue or grant award."
+}
