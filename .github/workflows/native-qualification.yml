@@ -1,0 +1,73 @@
+name: Native EVM invariant qualification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/native-qualification.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install versioned Foundry distribution
+        run: |
+          mkdir -p /tmp/foundry
+          curl --fail --location --retry 2 -o /tmp/foundry.tar.gz https://github.com/foundry-rs/foundry/releases/download/v1.3.1/foundry_v1.3.1_linux_amd64.tar.gz
+          sha256sum /tmp/foundry.tar.gz > upstream-download.sha256
+          tar -xzf /tmp/foundry.tar.gz -C /tmp/foundry
+          echo /tmp/foundry >> "$GITHUB_PATH"
+      - name: Run actual Solidity fuzz and invariant checks
+        run: |
+          mkdir -p /tmp/security-lab/src /tmp/security-lab/test
+          cat > /tmp/security-lab/foundry.toml <<'EOF'
+          [profile.default]
+          src = "src"
+          test = "test"
+          solc_version = "0.8.30"
+          fuzz.runs = 256
+          EOF
+          cat > /tmp/security-lab/test/Conservation.t.sol <<'EOF'
+          pragma solidity 0.8.30;
+          contract Ledger {
+              mapping(address => uint256) public balance;
+              constructor() { balance[msg.sender] = 100; }
+              function transfer(address to, uint256 amount) external {
+                  require(to != address(0) && balance[msg.sender] >= amount);
+                  balance[msg.sender] -= amount;
+                  balance[to] += amount;
+              }
+          }
+          contract ConservationTest {
+              function testFuzzConservation(uint256 raw) public {
+                  Ledger ledger = new Ledger();
+                  uint256 n = raw % 101;
+                  address recipient = address(0xBEEF);
+                  ledger.transfer(recipient,n);
+                  require(ledger.balance(address(this)) + ledger.balance(recipient) == 100);
+              }
+              function testRejectOverdraw() public {
+                  Ledger ledger = new Ledger();
+                  (bool ok,) = address(ledger).call(abi.encodeCall(ledger.transfer,(address(0xBEEF),101)));
+                  require(!ok && ledger.balance(address(this)) == 100);
+              }
+          }
+          EOF
+          forge --version > native-receipt.txt
+          forge test --root /tmp/security-lab -vv >> native-receipt.txt
+          cat native-receipt.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-qualification-receipt
+          path: |
+            native-receipt.*
+            upstream-download.sha256
+            upstream-image.json
