@@ -1,0 +1,14 @@
+{
+  "schema": "specialist.evidence.v2",
+  "as_of": "2026-12-05",
+  "native": {
+    "title": "Native Foundry qualification",
+    "scope": "Solidity fuzz test (256 configured runs) and overdraw rejection on a synthetic ledger.",
+    "source_sha": "0fa6da4f3b6f14524fefa61d32a18ed4d223482c",
+    "run_id": "47510851104",
+    "run_url": "https://github.com/Noetfield-Systems/BLOCKCHAIN-SECURITY/actions/runs/47510851104",
+    "conclusion": "success",
+    "production_qualified": false
+  },
+  "limitations": "Bounded local qualification; competitor parity, live deployment, customer acceptance and revenue not established."
+}
