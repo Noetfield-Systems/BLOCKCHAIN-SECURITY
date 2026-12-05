@@ -1,0 +1,78 @@
+{
+  "schema": "specialist.source-registry.v1",
+  "stream": "BLOCKCHAIN-SECURITY",
+  "as_of": "2026-12-05",
+  "sources": [
+    {
+      "name": "INTMAX V3",
+      "url": "https://immunefi.com/audit-competition/audit-comp-intmax-v3/information/",
+      "kind": "announced competition; 2026-12-07 to 2026-12-20; $21k total conditional pool; recheck rules",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    },
+    {
+      "name": "Foundry",
+      "url": "https://github.com/foundry-rs/foundry",
+      "kind": "reuse",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    },
+    {
+      "name": "Echidna",
+      "url": "https://github.com/crytic/echidna",
+      "kind": "reuse",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    },
+    {
+      "name": "Slither",
+      "url": "https://github.com/crytic/slither",
+      "kind": "reuse",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    },
+    {
+      "name": "Ethereum bug bounty",
+      "url": "https://ethereum.org/bug-bounty/",
+      "kind": "authorized scope only",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    },
+    {
+      "name": "Sherlock",
+      "url": "https://sherlock.xyz/",
+      "kind": "benchmark",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    }
+  ],
+  "commercial": {
+    "buyer": "Protocol engineering leads, audit firms, custody and exchange technology providers",
+    "offer_hypothesis": "Authorized focused pre-audit regression review and remediation retest sprint; white-label engineering.",
+    "status": "unqualified",
+    "collected_usd": null
+  },
+  "workstreams": [
+    {
+      "id": "W01",
+      "objective": "Build an independently labeled invariant corpus for vesting, claims, accounting and wallet state transitions.",
+      "status": "proposed_not_dispatched"
+    },
+    {
+      "id": "W02",
+      "objective": "Run maintained static and stateful testing tools on authorized code and record exact commit and coverage.",
+      "status": "proposed_not_dispatched"
+    },
+    {
+      "id": "W03",
+      "objective": "Offer targeted remediation/retest to teams with active release backlog; do not claim comprehensive audit.",
+      "status": "proposed_not_dispatched"
+    }
+  ]
+}

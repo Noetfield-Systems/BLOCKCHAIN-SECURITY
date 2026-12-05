@@ -1,0 +1,20 @@
+{
+  "initial": {
+    "alice": 100,
+    "bob": 0
+  },
+  "events": [
+    {
+      "id": "t1",
+      "sender": "alice",
+      "receiver": "bob",
+      "amount": 40
+    },
+    {
+      "id": "t2",
+      "sender": "alice",
+      "receiver": "bob",
+      "amount": 70
+    }
+  ]
+}
